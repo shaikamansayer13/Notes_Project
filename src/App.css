@@ -1,0 +1,238 @@
+/* ======================
+   GLOBAL APP LAYOUT
+====================== */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh; /* full screen height */
+  width: 100vw; /* full width */
+  overflow-x: hidden;
+  overflow-y: auto; /* allow scrolling on small screens */
+  background-color: #000;
+  color: white;
+}
+
+/* On larger screens: split layout */
+@media (min-width: 900px) {
+  .app {
+    flex-direction: row;
+  }
+}
+
+/* ======================
+   FORM SECTION (LEFT SIDE)
+====================== */
+.note-form {
+  flex: 1;
+  min-width: 320px;
+  padding: 28px;
+  background-color: #0b0b0b;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-heading {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+/* Inputs */
+.input-title,
+.input-details {
+  width: 80%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.05);
+  color: #eee;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.input-title::placeholder,
+.input-details::placeholder {
+  color: #aaa;
+}
+
+.input-title:focus,
+.input-details:focus {
+  border-color: white;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.input-details {
+  min-height: 120px;
+  resize: none; /* keep size fixed */
+}
+
+/* Add Note button */
+.add-btn {
+  margin-top: 8px;
+  background: #fff;
+  color: #000;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 84%;
+}
+
+.add-btn:active {
+  transform: scale(0.97);
+}
+
+/* ======================
+   NOTES SECTION (RIGHT SIDE)
+====================== */
+.notes-section {
+  flex: 1.5;
+  padding: 28px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.02),
+    rgba(0, 0, 0, 0.03)
+  );
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@media (min-width: 900px) {
+  .notes-section {
+    border-top: none;
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}
+
+.notes-heading {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+/* ======================
+   NOTES GRID CONTAINER
+====================== */
+.notes-container {
+  margin-top: 10px;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  overflow-y: auto;
+  padding-bottom: 60px;
+  justify-content: flex-start;
+}
+
+.empty-state {
+  color: #bbb;
+  padding: 16px;
+  font-size: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+}
+
+/* ======================
+   SINGLE NOTE CARD
+====================== */
+.note-card {
+  width: 180px;
+  min-height: 270px;
+  background-image: url("https://static.vecteezy.com/system/resources/previews/037/152/677/non_2x/sticky-note-paper-background-free-png.png");
+  background-size: cover;
+  background-position: center;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12px;
+  color: #111;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.note-title {
+  font-weight: 800;
+  font-size: 14px;
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+
+.note-details {
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.7);
+  white-space: pre-wrap;
+}
+
+/* Delete Button */
+.delete-btn {
+  width: 100%;
+  border: none;
+  background: #ef4444;
+  color: white;
+  padding: 8px 0;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.delete-btn:active {
+  transform: scale(0.96);
+}
+
+/* ======================
+   RESPONSIVE FIXES
+====================== */
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ======================
+   SMALL SCREEN FIX — REMOVE TOP GAP
+====================== */
+@media (max-width: 899px) {
+  /* Keep everything same */
+  .app {
+    flex-direction: column;
+    height: 100vh;
+  }
+
+  /* Form section */
+  .note-form {
+    border-right: none;
+    border-bottom: 5px solid rgba(255, 255, 255, 0.1);
+    padding: 28px;
+    box-sizing: border-box;
+    flex: none;
+  }
+
+  /* Notes section - move it slightly up */
+  .notes-section {
+    flex: none;
+    height: auto;
+    overflow-y: visible;
+    padding: 20px 28px 80px 28px;
+  }
+
+  .notes-container {
+    justify-content: flex-start;
+    overflow-y: visible;
+    height: auto;
+  }
+
+  .note-card {
+    width: 170px;
+    min-height: 200px;
+  }
+}
